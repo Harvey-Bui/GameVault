@@ -1,7 +1,7 @@
 -- =====================================================================
 -- GameVault – sample data. Run AFTER schema.sql:
 --   psql -U postgres -d gamevault -f database/seed.sql
--- Artwork: official Steam CDN store assets (verified HTTP 200 when generated).
+-- Artwork: official Steam CDN store assets (Minecraft: Wikimedia Commons, CC BY 3.0).
 -- Demo passwords: admin -> Admin@123 | all other users -> Password@123
 -- =====================================================================
 BEGIN;
@@ -39,7 +39,8 @@ INSERT INTO developers (developer_name) VALUES
  ('Colossal Order'),
  ('Psyonix'),
  ('Kinetic Games'),
- ('SCS Software');
+ ('SCS Software'),
+ ('Mojang Studios');
 
 INSERT INTO publishers (publisher_name) VALUES
  ('CD PROJEKT RED'),
@@ -62,7 +63,8 @@ INSERT INTO publishers (publisher_name) VALUES
  ('Paradox Interactive'),
  ('Epic Games'),
  ('Kinetic Games'),
- ('SCS Software');
+ ('SCS Software'),
+ ('Xbox Game Studios');
 
 -- Games, genres, screenshots and system requirements
 INSERT INTO games (title, description, developer_id, publisher_id, release_date, price, discount_percentage, cover_image, banner_image, is_featured)
@@ -253,6 +255,16 @@ INSERT INTO game_genres (game_id, genre_id) SELECT g.game_id, ge.genre_id FROM g
 INSERT INTO game_screenshots (game_id, image_url, sort_order) SELECT g.game_id, v.url, v.ord FROM games g, (VALUES ('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/e040f74641ac21f15e3ec7c2415fc8b4de0b6bf9/ss_e040f74641ac21f15e3ec7c2415fc8b4de0b6bf9.1920x1080.jpg', 0), ('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/edbff61a062a49d1d97269e53b8afbffde05bb24/ss_edbff61a062a49d1d97269e53b8afbffde05bb24.1920x1080.jpg', 1), ('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/c610d985eb21cc22c26507b53cd843cfa0b3a00d/ss_c610d985eb21cc22c26507b53cd843cfa0b3a00d.1920x1080.jpg', 2), ('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/a944c7f801629bfa0cfb91fa7b23b4ff95e11753/ss_a944c7f801629bfa0cfb91fa7b23b4ff95e11753.1920x1080.jpg', 3)) AS v(url, ord) WHERE g.title = 'Euro Truck Simulator 2';
 INSERT INTO system_requirements (game_id, tier, os, processor, memory, graphics, storage) SELECT game_id, 'minimum', 'Windows 10 64-bit', 'Intel Core i5-6400 or AMD Ryzen 3 1200 or similar', '8 GB RAM', 'NVIDIA GeForce GTX 660 or AMD Radeon RX 460 or Intel HD 630 (2GB VRAM)', '25 GB available space (Euro Truck Simulator 2 base game)' FROM games WHERE title = 'Euro Truck Simulator 2';
 INSERT INTO system_requirements (game_id, tier, os, processor, memory, graphics, storage) SELECT game_id, 'recommended', 'Windows 10 64-bit', 'Intel Core i5-9600 or AMD Ryzen 5 3600 or similar', '12 GB RAM', 'NVIDIA GeForce GTX 1660 or AMD Radeon RX 590 (2GB VRAM)', '25 GB available space (Euro Truck Simulator 2 base game)' FROM games WHERE title = 'Euro Truck Simulator 2';
+
+-- Minecraft is not sold on Steam, so its artwork comes from Wikimedia Commons
+-- (official Mojang screenshots and art, licensed CC BY 3.0).
+INSERT INTO games (title, description, developer_id, publisher_id, release_date, price, discount_percentage, cover_image, banner_image, is_featured)
+SELECT 'Minecraft', 'Explore infinite worlds made of blocks and build anything you can imagine. Mine resources, craft tools, fend off monsters at night, and play solo in Survival and Creative modes or together with friends.', d.developer_id, p.publisher_id, '2011-11-18', 29.99, 0, 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Caves_%26_Cliffs_II_-_Alex_%26_Steve_I.png', 'https://upload.wikimedia.org/wikipedia/commons/c/ca/Minecraft_-_Taiga.jpg', false
+FROM developers d, publishers p WHERE d.developer_name = 'Mojang Studios' AND p.publisher_name = 'Xbox Game Studios';
+INSERT INTO game_genres (game_id, genre_id) SELECT g.game_id, ge.genre_id FROM games g, genres ge WHERE g.title = 'Minecraft' AND ge.genre_name IN ('Adventure', 'Simulation');
+INSERT INTO game_screenshots (game_id, image_url, sort_order) SELECT g.game_id, v.url, v.ord FROM games g, (VALUES ('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Screenshot_of_a_player_mining_for_diamonds_in_Minecraft.png/1280px-Screenshot_of_a_player_mining_for_diamonds_in_Minecraft.png', 0), ('https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Minecraft_-_Jungle.jpg/1280px-Minecraft_-_Jungle.jpg', 1), ('https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Minecraft_-_Deep_Dark.png/1280px-Minecraft_-_Deep_Dark.png', 2), ('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Minecraft_-_End_city.jpg/1280px-Minecraft_-_End_city.jpg', 3)) AS v(url, ord) WHERE g.title = 'Minecraft';
+INSERT INTO system_requirements (game_id, tier, os, processor, memory, graphics, storage) SELECT game_id, 'minimum', 'Windows 10 / 11 (64-bit)', 'Intel Core i3-3210 or AMD A8-7600 APU', '4 GB RAM', 'Intel HD Graphics 4000 or AMD Radeon R5 series (OpenGL 4.4)', '1 GB available space' FROM games WHERE title = 'Minecraft';
+INSERT INTO system_requirements (game_id, tier, os, processor, memory, graphics, storage) SELECT game_id, 'recommended', 'Windows 10 / 11 (64-bit)', 'Intel Core i5-4690 or AMD A10-7800', '8 GB RAM', 'NVIDIA GeForce 700 series or AMD Radeon Rx 200 series (OpenGL 4.5)', '4 GB available space (SSD recommended)' FROM games WHERE title = 'Minecraft';
 
 -- Sample orders. Each statement creates the order, its order_items and the matching
 -- user_library rows – the same steps the checkout transaction performs in the API.

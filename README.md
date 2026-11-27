@@ -144,7 +144,7 @@ This creates the `gamevault` database if it doesn't exist, runs `schema.sql` (dr
 ```
 ✔ Ran schema.sql
 ✔ Ran seed.sql
-✔ Database ready: { games: '24', users: '5', orders: '9', reviews: '16' }
+✔ Database ready: { games: '25', users: '5', orders: '9', reviews: '16' }
 ```
 
 Run it again at any time to **reset** the demo data.
@@ -380,6 +380,7 @@ GameVault/
 │   └── .env.example
 ├── frontend/
 │   └── src/
+│       ├── assets/        logo-mark.svg (brand logo, bundled by Vite)
 │       ├── components/    Navbar, GameCard, HeroCarousel, GameShelf, Price, Rating, Modal, ReviewSection, admin/…
 │       ├── context/       Auth, Cart, Toast, Confirm providers
 │       ├── hooks/         useFetch, useGameActions
@@ -394,4 +395,4 @@ GameVault/
 
 ---
 
-**Sample data note.** The catalog contains 24 games: 19 of the 20 suggested titles plus Civilization VI, Cities: Skylines, Rocket League, Phasmophobia and Euro Truck Simulator 2 (to cover the Strategy, Simulation, Sports and Horror genres). *Minecraft* was left out because it is not sold on Steam, so there is no stable official artwork URL for it. Artwork is hot-linked from the Steam CDN for educational, non-commercial use; all game names and images belong to their respective owners. GameVault's own name, logo and design are original.
+**Sample data note.** The catalog contains 25 games: all 20 suggested titles plus Civilization VI, Cities: Skylines, Rocket League, Phasmophobia and Euro Truck Simulator 2 (to cover the Strategy, Simulation, Sports and Horror genres). Artwork is hot-linked from the Steam CDN for educational, non-commercial use. *Minecraft* is not sold on Steam, so its cover, banner and screenshots come from Wikimedia Commons (official Mojang art, CC BY 3.0); all game names and images belong to their respective owners. GameVault's own name, logo and design are original.

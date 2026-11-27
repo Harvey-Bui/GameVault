@@ -262,7 +262,7 @@ Reusable building blocks: `GameCard`, `GameShelf`, `HeroCarousel`, `Price`/`Disc
 | Prices changing after purchase | `order_items.purchase_price` snapshots the price paid. |
 | Keeping developer/publisher names consistent when admins type them | Lookup tables with `UNIQUE` names and an `INSERT … ON CONFLICT` upsert, plus autocomplete in the form. |
 | Postgres returns `NUMERIC` and `BIGINT` as strings | Registered `pg` type parsers so money and counts arrive as numbers and `DATE` stays `YYYY-MM-DD` (no timezone shift). |
-| Reliable artwork | Used the official Steam CDN store assets and verified every URL returned HTTP 200; `GameImage` shows a branded fallback if a URL ever breaks. |
+| Reliable artwork | Used the official Steam CDN store assets (and Wikimedia Commons for Minecraft, which is not on Steam) and verified every URL returned HTTP 200; `GameImage` shows a branded fallback if a URL ever breaks. |
 | Average rating with no reviews / days without sales | `COALESCE(…, 0)` and `GENERATE_SERIES` with a `LEFT JOIN`. |
 
 ## 13. Testing

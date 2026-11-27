@@ -8,7 +8,7 @@ Legend: ✅ passed · **A** = covered by the automated API test (`npm run test:a
 |---|---|---|
 | PostgreSQL connects successfully | ✅ | `GET /api/health`, server start-up log (A) |
 | All 14 tables + view created by `schema.sql` | ✅ | `npm run db:setup` |
-| Seed loads 24 games, 5 users, 9 orders, 19 library rows, 16 reviews, 9 wishlist rows, 2 cart rows | ✅ | setup output + row counts |
+| Seed loads 25 games, 5 users, 9 orders, 19 library rows, 16 reviews, 9 wishlist rows, 2 cart rows | ✅ | setup output + row counts |
 | Foreign keys enforced (sold game cannot be deleted → 409) | ✅ | A |
 | `UNIQUE` prevents duplicate cart / wishlist / library / review rows | ✅ | A |
 | `CHECK` rejects rating outside 1–5 | ✅ | A |
