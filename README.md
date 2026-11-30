@@ -7,6 +7,13 @@ It was built as a **university database systems project**: every piece of dynami
 
 ![Storefront](docs/screenshots/01-home.jpg)
 
+**Live demo:** <https://gamevault-kappa-virid.vercel.app>
+
+**Documents:**
+- [Project report](docs/project-report.md) ([PDF](docs/project-report.pdf))
+- [Maintenance guide](docs/maintenance-guide.md) ([PDF](docs/maintenance-guide.pdf)): every CRUD operation, the API, managing the local and cloud databases, deploying
+- [Testing checklist](docs/testing-checklist.md)
+
 ---
 
 ## Table of contents
